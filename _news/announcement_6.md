@@ -19,4 +19,3 @@ We designed and presented our research poster on **Textual Attributes for Speech
 **Course:** 11-711 Advanced Natural Language Processing  
 **Institution:** Carnegie Mellon University  
 **Date:** December 2, 2025
-

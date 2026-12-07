@@ -83,6 +83,7 @@ We evaluate on **Dynamic-SUPERB**, a comprehensive benchmark covering diverse sp
 </div>
 
 The benchmark includes:
+
 - **Content**: Intent classification, keyword spotting, automatic speech recognition
 - **Speaker**: Speaker identification, verification, age/gender recognition
 - **Semantics**: Emotion recognition, sentiment analysis, sarcasm detection
@@ -97,7 +98,6 @@ The benchmark includes:
 
 We evaluated our method against state-of-the-art speech-language models on Dynamic-SUPERB core tasks:
 
-
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid path="assets/img/speech-baseline-results.png" title="Baseline Comparison" class="img-fluid rounded z-depth-1" %}
@@ -110,13 +110,16 @@ We evaluated our method against state-of-the-art speech-language models on Dynam
 ### Key Findings
 
 **1. Training-free approach outperforms end-to-end models**
+
 - No fine-tuning required on speech-text paired data
 - Achieves 4.7% average improvement over Qwen2-Audio
 
 **2. Prosodic attributes are crucial for emotion tasks**
+
 - Pitch contours strongly correlate with emotional expression
 
 **3. Speaker attributes enhance identification tasks**
+
 - Voice characteristics provide discriminative cues
 
 ---
@@ -133,6 +136,7 @@ We evaluated our method against state-of-the-art speech-language models on Dynam
 </div>
 
 The results demonstrate that:
+
 - **Semantic attributes** form the essential foundation
 - **Prosodic attributes** contribute significantly to acoustic understanding
 - **Speaker attributes** provide complementary discriminative information

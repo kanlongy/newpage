@@ -46,11 +46,13 @@ Visual search in e-commerce requires balancing retrieval accuracy with productio
 ### 1. Unified Embedding Architecture
 
 **Base Encoder:**
+
 - Fine-tuned **CLIP ViT-B/16** as the backbone
 - Shared embedding space for both image and text modalities
 - SKU-per-vector indexing for efficient retrieval
 
 **Rank-Supervised Learning:**
+
 - Contrastive loss with hard negative mining
 - Ranking supervision to preserve relative similarity ordering
 - Multi-positive sampling for intra-SKU variations
@@ -58,11 +60,13 @@ Visual search in e-commerce requires balancing retrieval accuracy with productio
 ### 2. Generative Data Augmentation
 
 **Stable Diffusion v1.5 img2img Pipeline:**
+
 - Generate multi-view variants of catalog images offline
 - Control viewpoint, pose, and background variations
 - Zero additional cost at inference time
 
 **LoRA Fine-tuning:**
+
 - Low-Rank Adaptation for fashion domain specialization
 - Preserve garment identity while varying viewpoint
 - Efficient fine-tuning with minimal parameters
@@ -79,15 +83,18 @@ Visual search in e-commerce requires balancing retrieval accuracy with productio
 ### 3. Training Strategy
 
 **Stage 1: Pre-training**
+
 - Initialize from CLIP pre-trained weights
 - Warm-up on large-scale fashion image-text pairs
 
 **Stage 2: Fine-tuning with Augmented Data**
+
 - Incorporate Stable Diffusion generated views
 - Rank-supervised contrastive learning
 - Hard negative mining across SKUs
 
 **Stage 3: Index Construction**
+
 - Compute SKU fingerprints (mean pooling of all views)
 - Build FAISS index for approximate nearest neighbor search
 - Single vector per SKU for production efficiency
@@ -113,7 +120,6 @@ We evaluated image-based retrieval on DeepFashion2:
 
 Our unified embedding space enables seamless text-to-image retrieval:
 
-
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">
         {% include figure.liquid path="assets/img/sku-text-retrieval.png" title="Text-to-SKU Results" class="img-fluid rounded z-depth-1" %}
@@ -126,14 +132,17 @@ Our unified embedding space enables seamless text-to-image retrieval:
 ### Key Findings
 
 **1. Diffusion augmentation significantly improves viewpoint robustness**
+
 - +8.4% Recall@1 compared to training without augmentation
 - Generated views cover unseen angles and poses
 
 **2. Rank supervision outperforms standard contrastive learning**
+
 - +3.2% average recall improvement
 - Better preserves fine-grained similarity relationships
 
 **3. Production-friendly latency**
+
 - Only 9.1ms per query (similar to vanilla CLIP)
 - 5× faster than composed image retrieval methods
 
