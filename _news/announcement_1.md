@@ -18,7 +18,7 @@ Delivered production UAV system to TOPRISE CO., LTD, marking the transition from
 
 <div class="row justify-content-sm-center">
     <div class="col-sm-10 mt-3 mt-md-0">
-        {% include video.liquid path="assets/video/japan tv.mp4" class="img-fluid rounded z-depth-1" controls=true autoplay=false %}
+        {% include video.liquid path="assets/img/japan tv.mp4" class="img-fluid rounded z-depth-1" controls=true autoplay=false %}
     </div>
 </div>
 
